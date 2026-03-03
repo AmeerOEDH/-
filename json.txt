@@ -1,0 +1,13 @@
+# تعريف بيانات الرواتب المستخرجة من JSON داخل الكود
+salaries_data = [
+    {"id": 201, "hourly_rate": 5.00, "bonus": 50.00, "deductions": 10.00},
+    {"id": 202, "hourly_rate": 7.50, "bonus": 30.00, "deductions": 0.00},
+    {"id": 203, "hourly_rate": 4.00, "bonus": 0.00, "deductions": 5.00}
+]
+
+# مثال لكود يحسب صافي الراتب لكل موظف
+for record in salaries_data:
+    # لنفترض أن عدد ساعات العمل ثابت 160 ساعة للتجربة
+    work_hours = 160 
+    total_salary = (work_hours * record["hourly_rate"]) + record["bonus"] - record["deductions"]
+    print(f"Employee ID {record['id']} - Net Salary: {total_salary}")
